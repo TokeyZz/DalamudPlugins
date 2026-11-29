@@ -11,7 +11,7 @@ https://raw.githubusercontent.com/TokeyZz/DalamudPlugins/main/repo.json
 ### 使用方法
 1. 游戏内输入 `/xlsettings`，打开 **实验性（Experimental）** 标签页；
 2. 在 **自定义插件库（Custom Plugin Repositories）** 中粘贴上面的地址并点击 `+` 添加，然后点击保存；
-3. 输入 `/xlplugins` 打开插件安装器，搜索 **Pulsar** 直接点击安装即可（若此前安装过原版 Pulsar，请先卸载原版）。
+3. 输入 `/xlplugins` 打开插件安装器，搜索 **Pulsar(EXTRA)** 直接点击安装即可（若此前安装过原版 Pulsar，请先卸载原版）。
 
 ---
 
@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/TokeyZz/DalamudPlugins/main/repo.json
 
 | 插件名称 | 版本 | 说明 | 源码仓库 |
 | :--- | :--- | :--- | :--- |
-| **Pulsar** | `1.1.0.0` | 音频文件同步 + QQ 音乐 / 网易云音乐实时进程内录 + 自动增益 + 简体中文界面 | [TokeyZz/Pulsar](https://github.com/TokeyZz/Pulsar) |
+| **Pulsar(EXTRA)** | `1.2.0.0` | 音频文件同步 + QQ 音乐 / 网易云实时进程内录 + HTTP/SOCKS5 代理支持 + 自动增益 + 简体中文界面 | [TokeyZz/Pulsar](https://github.com/TokeyZz/Pulsar) |
 
 ## 以后如何添加新插件或发新版本
 

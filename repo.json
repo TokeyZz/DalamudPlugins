@@ -1,15 +1,16 @@
 [
   {
     "Author": "Drovolon, TokeyZz",
-    "Name": "Pulsar",
+    "Name": "Pulsar(EXTRA)",
     "InternalName": "Pulsar",
-    "AssemblyVersion": "1.1.0.0",
-    "Description": "同步音频文件，并新增实时进程内录（QQ 音乐 / 网易云音乐 / 任意软件）、自动增益补偿、SMTC 实时歌名同步与简体中文界面。输入 /pulsar 打开界面，需配合 Lightless 等兼容同步插件使用。",
+    "AssemblyVersion": "1.2.0.0",
+    "Description": "基于 Drovolon/Pulsar 二次开发的增强版，配合 Lightless 等兼容同步插件使用（输入 /pulsar 打开界面）。\n\n【插件功能】\n支持在游戏内与附近玩家同步播放本地音频文件夹、Penumbra Mod 音频、Beefweb 播放器，以及电脑软件的实时播放声音。\n\n【对比原版 Pulsar 新增功能】\n1. 实时进程内录：自动捕获 QQ 音乐 / 网易云音乐或任意指定软件声音（不混入游戏音效与语音），无需下载本地音频即可同步播歌。\n2. 低延迟 Opus 实时流：支持 Cloudflare Workers 免费中继与本机直连传输，兼容原版通信协议不崩端。\n3. 实时流代理支持：播主推流与听众收听均支持跟随系统代理、自定义 HTTP/SOCKS5 代理（Clash / v2rayN 等）及直连模式，并提供一键连通性测试，保障国内网络稳定连接 Cloudflare 中继。\n4. 自动增益补偿（AGC）与歌名同步：自动均衡软件音量，并通过独立进程读取 Windows SMTC 实时同步歌名与歌手。\n5. 全界面简体中文与防残留强化：支持中英界面热切换，游戏异常崩溃时后台音频进程自动强退不占资源。",
     "ApplicableVersion": "any",
     "Tags": [
       "sync",
       "music",
-      "live"
+      "live",
+      "extra"
     ],
     "DalamudApiLevel": 15,
     "LoadRequiredState": 0,
@@ -17,17 +18,17 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/Pulsar/main/Pulsar/images/icon.png",
-    "Punchline": "同步音频文件与 QQ 音乐 / 网易云音乐实时内录。",
+    "Punchline": "音频文件同步 + QQ音乐/网易云实时内录 + 代理支持 + 简体中文（Pulsar 增强版）",
     "AcceptsFeedback": true,
-    "Changelog": "v1.1.0.0\n- 新增实时进程内录（自动识别 QQ 音乐 / 网易云音乐，支持指定任意进程）\n- 新增 WebSocket Opus 实时流（支持 Cloudflare Workers 中继与本机直连）\n- 新增自动增益补偿（AGC）与软限幅，播主音量很轻也能正常收听\n- 独立进程读取 Windows SMTC 实时同步歌名/歌手\n- 新增语言设置与全界面简体中文适配",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/Pulsar/releases/download/v1.1.0.0/Pulsar.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/Pulsar/releases/download/v1.1.0.0/Pulsar.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/Pulsar/releases/download/v1.1.0.0/Pulsar.zip",
-    "TestingAssemblyVersion": "1.1.0.0",
+    "Changelog": "v1.2.0.0\n- 正式更名为 Pulsar(EXTRA)，完善插件功能与对比原版增量说明\n- 新增实时流网络代理功能（播主推流与听众收听均生效）：支持跟随系统代理、自定义 HTTP/SOCKS5 代理（兼容 Clash / v2rayN 等）及直连模式，并内置一键连通性测试\n- 强化后台音频守护进程：游戏异常退出时若优雅关闭超时 3 秒自动强制退出，杜绝后台残留\n- 隐私与打包优化：移除所有调试符号（PDB）、脱敏编译路径并清空默认中继占位地址",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/Pulsar/releases/download/v1.2.0.0/Pulsar.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/Pulsar/releases/download/v1.2.0.0/Pulsar.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/Pulsar/releases/download/v1.2.0.0/Pulsar.zip",
+    "TestingAssemblyVersion": "1.2.0.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.1.0.0\n- 新增实时进程内录（QQ 音乐 / 网易云音乐 / 任意软件）、Cloudflare Worker Opus 中继、自动增益补偿、SMTC 实时歌名同步与全界面简体中文适配。",
+    "TestingChangelog": "v1.2.0.0\n- 更名为 Pulsar(EXTRA)；新增播主/听众双端 HTTP/SOCKS5 代理与连通性测试；守护进程 3 秒强退兜底；移除 PDB 与本机路径脱敏。",
     "RepoUrl": "https://github.com/TokeyZz/Pulsar",
     "DownloadCount": 0,
-    "LastUpdate": 1796006160
+    "LastUpdate": 1796007700
   }
 ]
