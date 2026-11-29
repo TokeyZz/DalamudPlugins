@@ -1,0 +1,33 @@
+[
+  {
+    "Author": "Drovolon, TokeyZz",
+    "Name": "Pulsar",
+    "InternalName": "Pulsar",
+    "AssemblyVersion": "1.1.0.0",
+    "Description": "同步音频文件，并新增实时进程内录（QQ 音乐 / 网易云音乐 / 任意软件）、自动增益补偿、SMTC 实时歌名同步与简体中文界面。输入 /pulsar 打开界面，需配合 Lightless 等兼容同步插件使用。",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "sync",
+      "music",
+      "live"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/TokeyZz/Pulsar/main/Pulsar/images/icon.png",
+    "Punchline": "同步音频文件与 QQ 音乐 / 网易云音乐实时内录。",
+    "AcceptsFeedback": true,
+    "Changelog": "v1.1.0.0\n- 新增实时进程内录（自动识别 QQ 音乐 / 网易云音乐，支持指定任意进程）\n- 新增 WebSocket Opus 实时流（支持 Cloudflare Workers 中继与本机直连）\n- 新增自动增益补偿（AGC）与软限幅，播主音量很轻也能正常收听\n- 独立进程读取 Windows SMTC 实时同步歌名/歌手\n- 新增语言设置与全界面简体中文适配",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/Pulsar/releases/download/v1.1.0.0/Pulsar.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/Pulsar/releases/download/v1.1.0.0/Pulsar.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/Pulsar/releases/download/v1.1.0.0/Pulsar.zip",
+    "TestingAssemblyVersion": "1.1.0.0",
+    "TestingDalamudApiLevel": 15,
+    "TestingChangelog": "v1.1.0.0\n- 新增实时进程内录（QQ 音乐 / 网易云音乐 / 任意软件）、Cloudflare Worker Opus 中继、自动增益补偿、SMTC 实时歌名同步与全界面简体中文适配。",
+    "RepoUrl": "https://github.com/TokeyZz/Pulsar",
+    "DownloadCount": 0,
+    "LastUpdate": 1796006160
+  }
+]
