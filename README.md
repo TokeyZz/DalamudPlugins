@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/TokeyZz/DalamudPlugins/main/repo.json
 
 | 插件名称 | 版本 | 说明 | 源码仓库 |
 | :--- | :--- | :--- | :--- |
-| **Pulsar(EXTRA)** | `1.2.0.0` | 音频文件同步 + QQ 音乐 / 网易云实时进程内录 + HTTP/SOCKS5 代理支持 + 自动增益 + 简体中文界面 | [TokeyZz/Pulsar](https://github.com/TokeyZz/Pulsar) |
+| **Pulsar(EXTRA)** | `1.2.0.1` | 音频文件同步 + QQ 音乐 / 网易云实时进程内录 + HTTP/SOCKS5 代理支持 + 自动增益 + 简体中文界面 | [TokeyZz/Pulsar](https://github.com/TokeyZz/Pulsar) |
 
 ## 以后如何添加新插件或发新版本
 
