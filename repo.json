@@ -3,8 +3,8 @@
     "Author": "Drovolon/采购(爆改)",
     "Name": "Pulsar(EXTRA)",
     "InternalName": "Pulsar",
-    "AssemblyVersion": "1.2.0.4",
-    "Description": "基于 Drovolon/Pulsar 二次开发的增强版，输入 /pulsar 打开界面，需配合 Lightless 等兼容同步插件使用。\n\n【插件简介】\n支持在游戏内与附近玩家同步播放本地音频文件夹、Penumbra Mod 音频、Beefweb 播放器，以及电脑软件的实时播放声音。\n\n【对比原版 Pulsar 新增功能】\n1. 实时进程内录：默认即选实时内录，自动捕获 QQ 音乐 / 网易云音乐或任意指定软件声音（不混入游戏音效与语音），无需本地音乐文件即可实时同步播歌。\n2. 低延迟 Opus 实时流：默认采用中继服务器模式（支持 Cloudflare Workers 免费中继与本机直连），无缝兼容原版协议不崩端。\n3. 智能实时流网络代理：在「设置」页统一配置，播主推流与听众收听双端生效；默认跟随系统代理并在无代理或代理失效时自动回退直连，亦支持自定义 HTTP/SOCKS5 代理与一键连通性测试。\n4. 自动增益补偿（AGC）与歌名同步：自动均衡软件音量，并通过 Windows SMTC + 窗口标题双通道实时同步当前歌曲名与歌手（完整适配 QQ 音乐与网易云音乐）。\n5. 全界面简体中文与防残留强化：支持中英界面热切换，游戏异常退出时后台音频进程自动强退不占资源。",
+    "AssemblyVersion": "1.3.0.0",
+    "Description": "基于 Drovolon/Pulsar 二次开发的增强版，输入 /pulsar 打开界面，需配合 Lightless 等兼容同步插件使用。\n\n【插件简介】\n支持在游戏内与附近玩家同步播放本地音频文件夹、Penumbra Mod 音频、Beefweb 播放器，以及电脑软件的实时播放声音，并附带游戏内迷你悬浮控制条与切耳机自动跟随输出设备。\n\n【对比原版 Pulsar 新增功能】\n1. 实时进程内录：默认即选实时内录，自动捕获 QQ 音乐 / 网易云音乐或任意指定软件声音（不混入游戏音效与语音），无需本地音乐文件即可实时同步播歌。\n2. 低延迟 Opus 实时流：默认采用中继服务器模式（支持 Cloudflare Workers 免费中继与本机直连），无缝兼容原版协议不崩端。\n3. 智能实时流网络代理：在「设置」页统一配置，播主推流与听众收听双端生效；默认跟随系统代理并在无代理或代理失效时自动回退直连，亦支持自定义 HTTP/SOCKS5 代理与一键连通性测试。\n4. 自动增益补偿（AGC）与双通道歌名同步：自动均衡软件音量，并通过 Windows SMTC + 窗口标题双通道实时同步当前歌曲名与歌手（完整适配 QQ 音乐与网易云音乐）。\n5. 全界面简体中文（含悬浮控制条 LIVE 适配）与防残留强化：支持中英界面热切换，游戏异常退出时后台音频进程自动强退不占资源。",
     "ApplicableVersion": "any",
     "Tags": [
       "sync",
@@ -18,17 +18,17 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/Pulsar/main/Pulsar/images/icon.png",
-    "Punchline": "音频文件同步 + QQ音乐/网易云实时内录 + 代理支持 + 简体中文（Pulsar 增强版）",
+    "Punchline": "音频文件同步 + QQ音乐/网易云实时内录 + 代理支持 + 悬浮控制条 + 简体中文（Pulsar 增强版）",
     "AcceptsFeedback": true,
-    "Changelog": "v1.2.0.4\n- 修复网易云音乐（2.x / 3.x）获取不到歌名的问题：在 SMTC 识别之外新增 Win32 窗口标题兜底（支持最小化到托盘后持续读取 OrpheusBrowserHost 窗口的“歌名 - 歌手”），并扩展了网易云 SMTC AppId 匹配规则\n\nv1.2.0.3\n- 优化默认配置：播歌来源默认「实时内录」、传输默认「中继服务器」、代理默认「跟随系统代理（无代理/失效时自动直连）」",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/Pulsar/releases/download/v1.2.0.4/Pulsar.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/Pulsar/releases/download/v1.2.0.4/Pulsar.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/Pulsar/releases/download/v1.2.0.4/Pulsar.zip",
-    "TestingAssemblyVersion": "1.2.0.4",
+    "Changelog": "v1.3.0.0\n- 合并上游核心体验优化，同时完整保留 Pulsar(EXTRA) 全部增强特性与默认配置：\n  1. 插拔耳机 / 切换 Windows 默认音频输出设备自动跟随重绑（同步适配实时内录直播流，无需重启或重连）\n  2. 新增游戏内迷你悬浮控制条（收听条与播歌条），支持自定义不透明度、悬停恢复不透明、右键锁定与拖动缩放，并完成全简体中文与 LIVE 实时内录状态/电平条适配\n  3. 新增多同步服务共存防冲突机制（Pair Authorities），同步插件卸载时自动清理对应状态\n  4. 调大主窗口初始默认尺寸\n\nv1.2.0.4\n- 修复网易云音乐获取不到歌名的问题（新增 Win32 窗口标题兜底 + 扩展 SMTC 匹配）",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/Pulsar/releases/download/v1.3.0.0/Pulsar.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/Pulsar/releases/download/v1.3.0.0/Pulsar.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/Pulsar/releases/download/v1.3.0.0/Pulsar.zip",
+    "TestingAssemblyVersion": "1.3.0.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.2.0.4\n- 修复网易云音乐获取不到歌名的问题（新增 Win32 窗口标题兜底 + 扩展 SMTC 匹配，支持托盘后台读取）。",
+    "TestingChangelog": "v1.3.0.0\n- 合并上游切耳机自动跟随、游戏内迷你悬浮控制条（全汉化+LIVE适配）、多同步服务防冲突与更大默认窗口。",
     "RepoUrl": "https://github.com/TokeyZz/Pulsar",
     "DownloadCount": 0,
-    "LastUpdate": 1796010300
+    "LastUpdate": 1796276400
   }
 ]
