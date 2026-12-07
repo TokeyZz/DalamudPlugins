@@ -3,8 +3,8 @@
     "Author": "Drovolon/采购(爆改)",
     "Name": "Pulsar(EXTRA)",
     "InternalName": "Pulsar",
-    "AssemblyVersion": "1.4.2.0",
-    "Description": "基于 Drovolon/Pulsar 二次开发的增强版，输入 /pulsar 打开界面，需配合 Lightless 等兼容同步插件使用。\n\n【插件简介】\n支持在游戏内与附近玩家同步播放本地音频文件夹、Penumbra Mod 音频、Beefweb 播放器，以及电脑软件的实时播放声音，并附带游戏内迷你悬浮控制条与切耳机自动跟随输出设备。\n\n【对比原版 Pulsar 新增功能】\n1. 实时进程内录：默认即选实时内录，自动捕获 QQ 音乐 / 网易云音乐 / Apple Music / 波点音乐或任意指定软件声音（不混入游戏音效与语音），支持多播放器防抢麦粘性锁定与暂停自动无缝切换。\n2. 低延迟 Opus 实时流：默认采用中继服务器模式（支持 Cloudflare Workers 免费中继与本机直连），无缝兼容原版协议不崩端。\n3. 智能实时流网络代理：在「设置」页统一配置，播主推流与听众收听双端生效；默认跟随系统代理并在无代理或代理失效时自动回退直连，亦支持自定义 HTTP/SOCKS5 代理与一键连通性测试。\n4. 自动增益补偿（AGC）与多通道歌名同步：自动均衡软件音量，支持 Windows SMTC（含 Apple Music 歌手/专辑拆分）、窗口标题与波点音乐本地数据库多通道实时同步歌名、歌手与时间轴。\n5. 全界面简体中文（含悬浮控制条 LIVE 适配）与防残留强化：支持中英界面热切换，游戏异常退出时后台音频进程自动强退不占资源。\n6. 3D 实时歌词投影（卡拉 OK 逐字高亮）：支持 QQ 音乐 QRC / 网易云 YRC / 酷我波点 / LRCLIB 歌词与时间轴同步，通过现有中继通道实时同步给听众；提供头顶横向与身体左右两侧竖排共 4 种布局、7 种配色预设与自定义颜色、无缩放漂移定位、防抖高清字体与暂停自动隐藏。",
+    "AssemblyVersion": "1.4.3.0",
+    "Description": "基于 Drovolon/Pulsar 二次开发的增强版，输入 /pulsar 打开界面，需配合 Lightless 等兼容同步插件使用。\n\n【插件简介】\n支持在游戏内与附近玩家同步播放本地音频文件夹、Penumbra Mod 音频、Beefweb 播放器，以及电脑软件的实时播放声音，并附带游戏内迷你悬浮控制条与切耳机自动跟随输出设备。\n\n【对比原版 Pulsar 新增功能】\n1. 实时进程内录与静音休眠：默认即选实时内录，自动捕获 QQ 音乐 / 网易云音乐 / Apple Music / 波点音乐或任意指定软件声音（不混入游戏音效与语音），支持多播放器防抢麦粘性锁定、暂停自动无缝切换，以及静音 3 秒自动休眠省流省额度。\n2. 低延迟 Opus 实时流与官方额度显示：默认采用中继服务器模式（支持 Cloudflare Workers 免费中继与本机直连），本地角色哈希全自动生成房间号并支持 409 冲突避让，支持在插件内直接显示 Cloudflare 官方今日真实额度。\n3. 智能实时流网络代理：在「设置」页统一配置，播主推流与听众收听双端生效；默认跟随系统代理并在无代理或代理失效时自动回退直连，亦支持自定义 HTTP/SOCKS5 代理与一键连通性测试。\n4. 自动增益补偿（AGC）与多通道歌名同步：自动均衡软件音量，支持 Windows SMTC（含 Apple Music 歌手/专辑拆分）、窗口标题与波点音乐本地数据库多通道实时同步歌名、歌手与时间轴。\n5. 全界面简体中文（含悬浮控制条 LIVE 适配）与防残留强化：支持中英界面热切换，游戏异常退出时后台音频进程自动强退不占资源。\n6. 3D 实时歌词投影（卡拉 OK 逐字高亮）：支持 QQ 音乐 QRC / 网易云 YRC / 酷我波点 / LRCLIB 歌词与时间轴同步，通过现有中继通道实时同步给听众；提供头顶横向与身体左右两侧竖排共 4 种布局、7 种配色预设与自定义颜色、无缩放漂移定位、防抖高清字体与暂停自动隐藏。",
     "ApplicableVersion": "any",
     "Tags": [
       "sync",
@@ -20,15 +20,15 @@
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/Pulsar/main/Pulsar/images/icon.png",
     "Punchline": "音频文件同步 + QQ/网易云/Apple Music/波点实时内录 + 3D实时歌词投影 + 代理 + 悬浮条 + 简体中文（Pulsar 增强版）",
     "AcceptsFeedback": true,
-    "Changelog": "v1.4.2.0\n- 房间号全面自动化并从播歌界面隐藏，彻底消除歧义：\n  1. 移除「播歌」页的房间号输入框与随机房间按钮，禁止手动填写（流地址仅在调试模式下显示）\n  2. 本地通过 SHA-256(本机随机盐 + 当前角色标识) 自动生成专属房间号与密钥，角色信息绝不明文上传，复制配置或切换小号也不会冲突\n  3. 新增中继 409 房间冲突自动避让机制，冲突时自动切至下一个备选哈希槽位并无缝通知听众\n\nv1.4.1.0\n- 新增 Apple Music 与波点音乐适配，并优化多播放器防抢麦逻辑：\n  1. 深度适配 Windows 版 Apple Music（加入 SMTC 白名单、自动拆分「歌手 — 专辑」拼接字段并同步精确时间轴）\n  2. 新增波点音乐 PC 版（bodian_pc.exe）自动识别与零依赖本地播放记录读取，支持中途开播进度对齐与酷我精确 ID 歌词兜底\n  3. 优化自动模式多播放器共存逻辑：正在播放优先于暂停、对当前播放器保持粘性锁定不抢麦，暂停后约 3 秒无缝切换\n\nv1.4.0.0\n- 新增实时内录 3D 实时歌词投影（卡拉 OK 逐字高亮）：\n  1. 支持头顶横向与身体左右两侧竖排共 4 种布局（两侧同时显示 / 仅右侧 / 仅左侧），支持 QQ 音乐 QRC 逐字、网易云 YRC 逐字与 LRCLIB 歌词及翻译，通过现有中继通道实时同步给听众\n  2. 内置 6 种配色预设与自定义颜色选择器，支持视角缩放无关定位、人物跑跳防抖、独立高清字体与暂停自动隐藏\n  3. 支持 SMTC 精确时间轴同步、切进度秒同步、悬浮控制条实时进度条显示及手动时间偏移微调\n  4. 实时流传输区域新增提示说明与「白嫖服务器教程」一键跳转按钮\n\nv1.3.0.0\n- 合并上游核心体验优化，同时完整保留 Pulsar(EXTRA) 全部增强特性与默认配置：\n  1. 插拔耳机 / 切换 Windows 默认音频输出设备自动跟随重绑（同步适配实时内录直播流，无需重启或重连）\n  2. 新增游戏内迷你悬浮控制条（收听条与播歌条），支持自定义不透明度、悬停恢复不透明、右键锁定与拖动缩放，并完成全简体中文与 LIVE 实时内录状态/电平条适配\n  3. 新增多同步服务共存防冲突机制（Pair Authorities），同步插件卸载时自动清理对应状态\n  4. 调大主窗口初始默认尺寸",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/Pulsar/releases/download/v1.4.2.0/Pulsar.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/Pulsar/releases/download/v1.4.2.0/Pulsar.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/Pulsar/releases/download/v1.4.2.0/Pulsar.zip",
-    "TestingAssemblyVersion": "1.4.2.0",
+    "Changelog": "v1.4.3.0\n- 新增静音自动休眠省流与 Cloudflare 官方今日真实额度显示：\n  1. 实时内录连续静音超过 3 秒自动进入静音休眠（停止上传以节省代理流量，并让 Cloudflare Durable Object 自动进入休眠不耗免费时长），恢复播放即刻秒醒\n  2. 中继新增 GET /quota 接口，通过 Cloudflare 官方 GraphQL Analytics API 实时查询当天（北京 08:00 重置）DO 活跃时长（GB-s 与约剩小时）、DO 请求数与 Worker 请求数\n  3. 插件「播歌」页自动拉取并展示彩色额度进度条与重置倒计时，同步更新免费中继部署教程与只读 API Token 配置指引\n\nv1.4.2.0\n- 房间号全面自动化并从播歌界面隐藏，彻底消除歧义：\n  1. 移除「播歌」页的房间号输入框与随机房间按钮，禁止手动填写（流地址仅在调试模式下显示）\n  2. 本地通过 SHA-256(本机随机盐 + 当前角色标识) 自动生成专属房间号与密钥，角色信息绝不明文上传，复制配置或切换小号也不会冲突\n  3. 新增中继 409 房间冲突自动避让机制，冲突时自动切至下一个备选哈希槽位并无缝通知听众\n\nv1.4.1.0\n- 新增 Apple Music 与波点音乐适配，并优化多播放器防抢麦逻辑：\n  1. 深度适配 Windows 版 Apple Music（加入 SMTC 白名单、自动拆分「歌手 — 专辑」拼接字段并同步精确时间轴）\n  2. 新增波点音乐 PC 版（bodian_pc.exe）自动识别与零依赖本地播放记录读取，支持中途开播进度对齐与酷我精确 ID 歌词兜底\n  3. 优化自动模式多播放器共存逻辑：正在播放优先于暂停、对当前播放器保持粘性锁定不抢麦，暂停后约 3 秒无缝切换\n\nv1.4.0.0\n- 新增实时内录 3D 实时歌词投影（卡拉 OK 逐字高亮）：\n  1. 支持头顶横向与身体左右两侧竖排共 4 种布局（两侧同时显示 / 仅右侧 / 仅左侧），支持 QQ 音乐 QRC 逐字、网易云 YRC 逐字与 LRCLIB 歌词及翻译，通过现有中继通道实时同步给听众\n  2. 内置 6 种配色预设与自定义颜色选择器，支持视角缩放无关定位、人物跑跳防抖、独立高清字体与暂停自动隐藏\n  3. 支持 SMTC 精确时间轴同步、切进度秒同步、悬浮控制条实时进度条显示及手动时间偏移微调\n  4. 实时流传输区域新增提示说明与「白嫖服务器教程」一键跳转按钮\n\nv1.3.0.0\n- 合并上游核心体验优化，同时完整保留 Pulsar(EXTRA) 全部增强特性与默认配置：\n  1. 插拔耳机 / 切换 Windows 默认音频输出设备自动跟随重绑（同步适配实时内录直播流，无需重启或重连）\n  2. 新增游戏内迷你悬浮控制条（收听条与播歌条），支持自定义不透明度、悬停恢复不透明、右键锁定与拖动缩放，并完成全简体中文与 LIVE 实时内录状态/电平条适配\n  3. 新增多同步服务共存防冲突机制（Pair Authorities），同步插件卸载时自动清理对应状态\n  4. 调大主窗口初始默认尺寸",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/Pulsar/releases/download/v1.4.3.0/Pulsar.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/Pulsar/releases/download/v1.4.3.0/Pulsar.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/Pulsar/releases/download/v1.4.3.0/Pulsar.zip",
+    "TestingAssemblyVersion": "1.4.3.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.4.2.0\n- 房间号改为本地角色+随机盐哈希全自动生成并支持 409 冲突自动避让，同时隐藏手动房间号输入框。",
+    "TestingChangelog": "v1.4.3.0\n- 新增实时内录静音 3 秒自动休眠省流/省额度，以及中继 Cloudflare 官方今日真实额度显示与部署教程更新。",
     "RepoUrl": "https://github.com/TokeyZz/Pulsar",
     "DownloadCount": 0,
-    "LastUpdate": 1796485600
+    "LastUpdate": 1796616000
   }
 ]
