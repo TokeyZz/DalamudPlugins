@@ -30,5 +30,37 @@
     "RepoUrl": "https://github.com/TokeyZz/Pulsar",
     "DownloadCount": 0,
     "LastUpdate": 1796688840
+  },
+  {
+    "Author": "TokeyZz",
+    "Name": "SubGuard (潜水艇自动管家)",
+    "InternalName": "SubGuard",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置仅在工房自动化期间生效的青磷水「是/否」确认框自动点「是」，彻底解决国服买油卡住。\n3. 冷启动全自动托管：配合桌面端 SubGuardManager.exe（待机仅 ~2MB 内存 / 0% CPU，不抢焦点右下角独立弹窗 + 轻柔风铃音），定时或超时自动拉起游戏、标题界面自动选角进服收艇并在完成后自动关闭游戏。\n4. 实时配置体检与说明页：内置 /sg 配置健康检查（检测 AutoRetainer / Lifestream / XIVLauncherCN 关键项）与使用说明页，并附配套桌面端一键下载入口。",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "submarine",
+      "workshop",
+      "utility",
+      "automation"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
+    "Punchline": "归航常驻提醒 + 一键回工房自动收艇 + 国服买油自动确认 + 配套桌面端定时冷启动",
+    "AcceptsFeedback": true,
+    "Changelog": "v1.0.0.0\n- 首个正式版本发布：\n  1. 游戏内常驻归航提醒弹窗（不点不取消、战斗/副本/过场自动暂隐、支持 30 分钟超时自动收艇）\n  2. 一键回工房联动 Lifestream + AutoRetainer 自动收艇/修理/重派，内置国服青磷水确认框自动点「是」\n  3. 支持桌面端 SubGuardManager.exe 冷启动联动（标题界面自动登录、收完自动关闭游戏）\n  4. /sg 面板新增实时配置体检与「使用说明」页签（内含配套桌面端下载入口）",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.0.0.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.0.0.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.0.0.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.0.0.0",
+    "TestingDalamudApiLevel": 15,
+    "TestingChangelog": "v1.0.0.0\n- 首个正式版本发布：常驻归航提醒 + 一键回工房自动收艇 + 青磷水自动确认 + 配套桌面端冷启动与配置体检。",
+    "RepoUrl": "https://github.com/TokeyZz/SubGuard",
+    "DownloadCount": 0,
+    "LastUpdate": 1796845600
   }
 ]
