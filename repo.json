@@ -35,8 +35,8 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.0.0.0",
-    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置仅在工房自动化期间生效的青磷水「是/否」确认框自动点「是」，彻底解决国服买油卡住。\n3. 冷启动全自动托管：配合桌面端 SubGuardManager.exe（待机仅 ~2MB 内存 / 0% CPU，不抢焦点右下角独立弹窗 + 轻柔风铃音），定时或超时自动拉起游戏、标题界面自动选角进服收艇并在完成后自动关闭游戏。\n4. 实时配置体检与说明页：内置 /sg 配置健康检查（检测 AutoRetainer / Lifestream / XIVLauncherCN 关键项）与使用说明页，并附配套桌面端一键下载入口。",
+    "AssemblyVersion": "1.2.0.0",
+    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇与金币收益统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 产物记录与金币收益统计：在工房内高频自动捕获每次收艇产物与航线，沉船首饰等卖店品按 NPC 售价精准折算，非卖店材料自动对接 Universalis 查板子价，游戏内与桌面端同步展示总收益、今日/近7天/近30天统计、各艇表现与产物 Top 榜。\n3. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置仅在工房自动化期间生效的青磷水「是/否」确认框自动点「是」，彻底解决国服买油卡住。\n4. 冷启动全自动托管与配置体检：配合桌面端 SubGuardManager.exe（待机仅 ~2MB 内存 / 0% CPU，支持自动更新与静默升级），定时或超时自动拉起游戏收艇并安全退出，内置 /sg 配置健康检查与说明页。",
     "ApplicableVersion": "any",
     "Tags": [
       "submarine",
@@ -50,17 +50,17 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
-    "Punchline": "归航常驻提醒 + 一键回工房自动收艇 + 国服买油自动确认 + 配套桌面端定时冷启动",
+    "Punchline": "归航常驻提醒 + 一键自动收艇 + 产物收益统计(NPC/板子价) + 青磷水自动确认 + 桌面端冷启动",
     "AcceptsFeedback": true,
-    "Changelog": "v1.0.0.0\n- 首个正式版本发布：\n  1. 游戏内常驻归航提醒弹窗（不点不取消、战斗/副本/过场自动暂隐、支持 30 分钟超时自动收艇）\n  2. 一键回工房联动 Lifestream + AutoRetainer 自动收艇/修理/重派，内置国服青磷水确认框自动点「是」\n  3. 支持桌面端 SubGuardManager.exe 冷启动联动（标题界面自动登录、收完自动关闭游戏）\n  4. /sg 面板新增实时配置体检与「使用说明」页签（内含配套桌面端下载入口）",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.0.0.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.0.0.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.0.0.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.0.0.0",
+    "Changelog": "v1.2.0.0\n- 新增潜水艇产物记录与等价金币收益统计（双端同步）：\n  1. 部队工房内高频读取内存自动捕获每次收艇产物与航线（如 O-J），按航次去重写入共享 loot_history.json，兼容手动与 AutoRetainer 极速收艇\n  2. 沉船首饰等卖店品按 NPC 回收价精准折算，可交易材料自动查询 Universalis 国服板子价（保留 NPC 保底价）\n  3. /sg 面板新增「收益统计」页签（全部/今天/近7天/近30天、各艇表现、产物 Top 榜、流水明细与一键刷新板子价），并同步到桌面端 SubGuardManager\n\nv1.0.0.0\n- 首个正式版本发布：常驻归航提醒 + 一键回工房自动收艇 + 国服青磷水自动确认 + 桌面端冷启动联动与配置体检。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.0.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.0.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.0.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.2.0.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.0.0.0\n- 首个正式版本发布：常驻归航提醒 + 一键回工房自动收艇 + 青磷水自动确认 + 配套桌面端冷启动与配置体检。",
+    "TestingChangelog": "v1.2.0.0\n- 新增潜水艇产物自动记录与等价金币收益统计（NPC 卖店价 + Universalis 板子价），支持游戏内与桌面端同步查看。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1796845600
+    "LastUpdate": 1797141800
   }
 ]
