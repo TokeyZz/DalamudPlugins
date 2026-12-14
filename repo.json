@@ -35,7 +35,7 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.2.2.0",
+    "AssemblyVersion": "1.2.3.0",
     "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇与金币收益统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 产物记录与金币收益统计：在工房内高频自动捕获每次收艇产物与航线，沉船首饰等卖店品按 NPC 售价精准折算，非卖店材料自动对接 Universalis 查板子价，游戏内与桌面端同步展示总收益、今日/近7天/近30天统计、各艇表现与产物 Top 榜。\n3. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置仅在工房自动化期间生效的青磷水「是/否」确认框自动点「是」，彻底解决国服买油卡住。\n4. 冷启动全自动托管与配置体检：配合桌面端 SubGuardManager.exe（待机仅 ~2MB 内存 / 0% CPU，支持自动更新与静默升级），仅在有艇归航时弹窗点击或超时自动拉起游戏收艇并安全退出，内置 /sg 配置健康检查与说明页。",
     "ApplicableVersion": "any",
     "Tags": [
@@ -52,15 +52,15 @@
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
     "Punchline": "归航常驻提醒 + 一键自动收艇 + 产物收益统计(NPC/板子价) + 青磷水自动确认 + 桌面端冷启动",
     "AcceptsFeedback": true,
-    "Changelog": "v1.2.2.0\n- 修复冷启动进游戏过程中，若卫月正好触发 SubGuard 自动热更新重载，导致内存中的冷启动状态丢失、收完艇不弹退出提示且不自动退出游戏的问题：\n  1. 检测到 coldstart.flag 后不再立即删除，而是绑定当前游戏进程 PID 持久化为进行中会话标记\n  2. 插件被卫月热更新重载后，新实例校验 PID 一致即可无缝接管冷启动收尾与自动退出流程\n  3. 收艇完成进入退出流程、用户 /sg stop 急停或检测到旧进程残留时自动安全清理，绝不影响平时手动游玩\n\nv1.2.1.0\n- 移除桌面端「每日定时冷启动」功能，避免在无潜水艇归航时无故拉起游戏（仅在检测到实际归航时触发弹窗与超时自动冷启动，关机错过归航时间后开机仍会自动补检），并同步更新插件说明页文案。\n\nv1.2.0.0\n- 新增潜水艇产物记录与等价金币收益统计（双端同步）：\n  1. 部队工房内高频读取内存自动捕获每次收艇产物与航线（如 O-J），按航次去重写入共享 loot_history.json，兼容手动与 AutoRetainer 极速收艇\n  2. 沉船首饰等卖店品按 NPC 回收价精准折算，可交易材料自动查询 Universalis 国服板子价（保留 NPC 保底价）\n  3. /sg 面板新增「收益统计」页签（全部/今天/近7天/近30天、各艇表现、产物 Top 榜、流水明细与一键刷新板子价），并同步到桌面端 SubGuardManager\n\nv1.0.0.0\n- 首个正式版本发布：常驻归航提醒 + 一键回工房自动收艇 + 国服青磷水自动确认 + 桌面端冷启动联动与配置体检。",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.2.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.2.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.2.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.2.2.0",
+    "Changelog": "v1.2.3.0\n- 全面加固双端 8 项极端边界与并发稳定性隐患：\n  1. 插件端：LootTracker 价格缓存改为 ConcurrentDictionary 消除多线程写竞争；4 艘艇陆续归航时保留倒计时不反复重置；冷启动卡死在标题/排队界面满 15 分钟自动安全退游防通宵烤机；读取 AutoRetainer 配置改用共享文件锁。\n  2. 桌面端：修复读文件瞬时撞锁导致缓存变空漏检问题；刷新板子价改为先重读磁盘再合并防覆盖游戏内新航次；冷启动临时失败改为延后重试不永久静音；监听睡眠/Modern Standby 唤醒重置倒计时防解屏瞬间强启；4 艘艇陆续归航不连响 4 次风铃；下载更新包新增 Windows PE 头 MZ 魔数校验。\n\nv1.2.2.0\n- 修复冷启动进游戏过程中，若卫月正好触发 SubGuard 自动热更新重载，导致内存中的冷启动状态丢失、收完艇不弹退出提示且不自动退出游戏的问题。\n\nv1.2.1.0\n- 移除桌面端「每日定时冷启动」功能，避免在无潜水艇归航时无故拉起游戏。\n\nv1.2.0.0\n- 新增潜水艇产物记录与等价金币收益统计（NPC 卖店价 + Universalis 板子价，双端同步）。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.3.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.3.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.2.3.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.2.3.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.2.2.0\n- 冷启动会话按游戏进程 PID 持久化，修复冷启动中途卫月自动热更新 SubGuard 后收完艇不自动退出的问题。",
+    "TestingChangelog": "v1.2.3.0\n- 全面修复双端 8 项极端并发/文件锁/休眠唤醒/冷启动超时/PE头校验稳定性隐患。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1797291300
+    "LastUpdate": 1797292000
   }
 ]
