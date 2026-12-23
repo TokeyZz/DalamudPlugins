@@ -35,8 +35,8 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.5.0.0",
-    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇、一键 A 游精简插件与按次金币走势统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 按收艇次数统计、坐标走势曲线与对比表：自动将每次收艇（通常 4 艘为 1 次）聚类统计，双端统一全景展示矢量坐标曲线图与「每次收艇变化对比表」（直接对比较上次与较近 5 次均值涨跌），沉船首饰按 NPC 价、可交易材料自动对接 Universalis 查板子价。\n3. 外部/他人收艇自动识别标记：当某艘艇被他人或外部设备提前收取重派导致本机无产物时，再次进工房自动识别并在双端打上「他人/外部已收」徽章（且不拉低均值）。\n4. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置青磷水「是/否」确认框自动点「是」。\n5. 配套桌面端冷启动与一键 A 游精简模式：SubGuardManager.exe 待机仅 ~2MB 内存 / 0% CPU，支持「一键 A 游精简模式」（自动备份并暂停非必要常规/开发插件，仅留 4 个收艇核心防报错加速启动，回归一键精准还原）与自动静默更新。",
+    "AssemblyVersion": "1.5.1.0",
+    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇、一键 A 游精简插件与按次金币走势统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 按收艇次数统计、坐标走势曲线与对比表：自动将每次收艇（通常 4 艘为 1 次）聚类统计，双端统一全景展示矢量坐标曲线图与「每次收艇变化对比表」（直接对比较上次与较近 5 次均值涨跌），沉船首饰按 NPC 价、可交易材料自动对接 Universalis 查板子价。\n3. 外部/他人收艇自动识别标记：当某艘艇被他人或外部设备提前收取重派导致本机无产物时，再次进工房自动识别并在双端打上「他人/外部已收」徽章（且不拉低均值）。\n4. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置青磷水「是/否」确认框自动点「是」。\n5. 配套桌面端冷启动与一键 A 游精简模式：SubGuardManager.exe 待机仅 ~2MB 内存 / 0% CPU，内置独立「🌙 A 游精简」可视化插件开关页（自动读取全部已安装常规插件与本地开发插件，支持搜索/筛选与逐项点选保留白名单），开启后仅留核心防报错加速启动，回归一键精准还原。",
     "ApplicableVersion": "any",
     "Tags": [
       "submarine",
@@ -52,15 +52,15 @@
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
     "Punchline": "归航常驻提醒 + 一键自动收艇 + 按次收益坐标曲线 + 配套桌面端冷启动与一键A游精简",
     "AcceptsFeedback": true,
-    "Changelog": "v1.5.0.0\n- 配套桌面端 SubGuardManager 新增「一键 A 游精简模式」持久化开关：\n  1. 开启后自动备份 Dalamud 三层插件开关状态（DefaultProfile/SavedProfiles、installedPlugins 清单及本地 DevPluginLoadLocations/Settings），仅保留 SubGuard / AutoRetainer / Lifestream / vnavmesh（支持自定义额外白名单），大幅加快启动速度并彻底隔离无关插件更新崩溃风险。\n  2. 关闭时按项精准还原所有原始开关（原本禁用的不误开，自动匹配 A 游期间升级的新版本目录，且不覆盖卫月期间新增的其他设置），并同步防二次覆盖备份与游戏运行态拦截保护。\n\nv1.4.0.0\n- 收益统计全面升级为「按收艇次数统计」统一全景页，双端新增原生坐标走势曲线图与 6 列每次变化对比表（较上次 & 较近 5 次均值）。\n\nv1.3.0.0\n- 新增「他人/外部已收」潜水艇自动识别与双端舰队卡片/收益流水标记（不拉低均值）。",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.0.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.0.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.0.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.5.0.0",
+    "Changelog": "v1.5.1.0\n- 配套桌面端 SubGuardManager 升级「🌙 A 游精简」为独立侧边栏管理页 + 可视化插件开关列表：\n  1. 自动读取卫月全部已安装常规插件（installedPlugins + DefaultProfile）与本地开发插件（DevPluginLoadLocations），显示友好名称、版本号、原启用状态与「核心必留 / 本地开发 / 常规插件」徽章。\n  2. 取代手动输入框，每个插件自带独立滑动开关，随点随存额外保留名单；提供「全部 / 已保留 / 平时启用 / 本地开发」一键筛选、实时名称搜索、刷新列表与「仅留核心」一键重置。\n  3. 概览页保留精简状态栏与总开关，并新增「配置保留插件 →」直达按钮；A 游开启期间自动锁定防误改，同时从备份快照还原展示所有插件平时启用状态。\n\nv1.5.0.0\n- 配套桌面端新增「一键 A 游精简模式」持久化开关：三层卫月插件开关精准备份与隔离、仅留收艇核心、回归一键精准还原。\n\nv1.4.0.0\n- 收益统计全面升级为「按收艇次数统计」统一全景页，双端新增原生坐标走势曲线图与 6 列每次变化对比表。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.1.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.1.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.1.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.5.1.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.5.0.0\n- 配套桌面端新增「一键 A 游精简模式」（三层插件精准备份、仅留收艇核心、回归一键无损还原）。",
+    "TestingChangelog": "v1.5.1.0\n- 配套桌面端新增独立「🌙 A 游精简」侧边栏管理页，自动扫描全部已安装常规与本地开发插件，支持逐项滑动开关勾选额外保留插件、分类筛选与实时搜索。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1797997500
+    "LastUpdate": 1798000000
   }
 ]
