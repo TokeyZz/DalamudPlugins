@@ -35,8 +35,8 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.4.0.0",
-    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇与按次金币走势统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 按收艇次数统计、坐标走势曲线与对比表：自动将每次收艇（通常 4 艘为 1 次）聚类统计，取消按自然日细分切页，双端统一全景展示矢量坐标曲线图（含均值基准线、高于/低于均线分色节点、悬停详情）与「每次收艇变化对比表」（直接对比较上次与较近 5 次均值涨跌），沉船首饰按 NPC 价、可交易材料自动对接 Universalis 查板子价。\n3. 外部/他人收艇自动识别标记：当某艘艇被他人或外部设备提前收取重派导致本机无产物时，再次进工房自动识别并在双端舰队卡片与收益对比表打上「他人/外部已收」徽章（且不拉低均值）。\n4. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置仅在工房自动化期间生效的青磷水「是/否」确认框自动点「是」，彻底解决国服买油卡住。\n5. 冷启动全自动托管与配置体检：配合桌面端 SubGuardManager.exe（待机仅 ~2MB 内存 / 0% CPU，支持自动更新与静默升级），仅在有艇归航时弹窗点击或超时自动拉起游戏收艇并安全退出，内置 /sg 配置健康检查与说明页。",
+    "AssemblyVersion": "1.5.0.0",
+    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇、一键 A 游精简插件与按次金币走势统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 按收艇次数统计、坐标走势曲线与对比表：自动将每次收艇（通常 4 艘为 1 次）聚类统计，双端统一全景展示矢量坐标曲线图与「每次收艇变化对比表」（直接对比较上次与较近 5 次均值涨跌），沉船首饰按 NPC 价、可交易材料自动对接 Universalis 查板子价。\n3. 外部/他人收艇自动识别标记：当某艘艇被他人或外部设备提前收取重派导致本机无产物时，再次进工房自动识别并在双端打上「他人/外部已收」徽章（且不拉低均值）。\n4. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置青磷水「是/否」确认框自动点「是」。\n5. 配套桌面端冷启动与一键 A 游精简模式：SubGuardManager.exe 待机仅 ~2MB 内存 / 0% CPU，支持「一键 A 游精简模式」（自动备份并暂停非必要常规/开发插件，仅留 4 个收艇核心防报错加速启动，回归一键精准还原）与自动静默更新。",
     "ApplicableVersion": "any",
     "Tags": [
       "submarine",
@@ -50,17 +50,17 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
-    "Punchline": "归航常驻提醒 + 一键自动收艇 + 按次收益坐标曲线与对比表 + 青磷水自动确认 + 桌面端冷启动",
+    "Punchline": "归航常驻提醒 + 一键自动收艇 + 按次收益坐标曲线 + 配套桌面端冷启动与一键A游精简",
     "AcceptsFeedback": true,
-    "Changelog": "v1.4.0.0\n- 收益统计全面升级为「按收艇次数统计」统一全景页（双端同步升级）：\n  1. 取消「今天 / 近 7 天 / 近 30 天」按自然日细分切页，自动将相邻 30 分钟内的收艇聚为 1 次完整收艇，彻底消除 21 小时航程跨零点带来的日期错位。\n  2. 双端新增原生矢量「每次收艇收益走势坐标曲线图」（含 Y 轴自动刻度、平均收益虚线基准、高于均线绿点 / 低于均线橙点、悬停查看当次明细与对比，并支持全部 / 近 20 次 / 近 10 次横轴缩放）。\n  3. 新增 6 列「每次收艇收益与变化对比表」，按次数倒序直观列出每次收益、较上次涨跌、较此前近 5 次均值对比及逐艇收益拆解，一眼看出这次是欧还是非。\n\nv1.3.0.0\n- 新增「他人/外部已收」潜水艇自动识别与双端舰队卡片/收益流水标记（不拉低均趟收益）。\n\nv1.2.3.0\n- 全面加固双端 8 项极端边界与并发稳定性隐患。\n\nv1.2.0.0\n- 新增潜水艇产物记录与等价金币收益统计（NPC 卖店价 + Universalis 板子价，双端同步）。",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.4.0.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.4.0.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.4.0.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.4.0.0",
+    "Changelog": "v1.5.0.0\n- 配套桌面端 SubGuardManager 新增「一键 A 游精简模式」持久化开关：\n  1. 开启后自动备份 Dalamud 三层插件开关状态（DefaultProfile/SavedProfiles、installedPlugins 清单及本地 DevPluginLoadLocations/Settings），仅保留 SubGuard / AutoRetainer / Lifestream / vnavmesh（支持自定义额外白名单），大幅加快启动速度并彻底隔离无关插件更新崩溃风险。\n  2. 关闭时按项精准还原所有原始开关（原本禁用的不误开，自动匹配 A 游期间升级的新版本目录，且不覆盖卫月期间新增的其他设置），并同步防二次覆盖备份与游戏运行态拦截保护。\n\nv1.4.0.0\n- 收益统计全面升级为「按收艇次数统计」统一全景页，双端新增原生坐标走势曲线图与 6 列每次变化对比表（较上次 & 较近 5 次均值）。\n\nv1.3.0.0\n- 新增「他人/外部已收」潜水艇自动识别与双端舰队卡片/收益流水标记（不拉低均值）。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.0.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.0.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.5.0.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.5.0.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.4.0.0\n- 收益统计改版为按收艇次数统计的统一全景页，新增原生坐标走势曲线图与每次变化对比表（较上次 & 较近 5 次均值）。",
+    "TestingChangelog": "v1.5.0.0\n- 配套桌面端新增「一键 A 游精简模式」（三层插件精准备份、仅留收艇核心、回归一键无损还原）。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1797714720
+    "LastUpdate": 1797997500
   }
 ]
