@@ -35,8 +35,8 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.6.5.0",
-    "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管与房屋保房管家插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇、双端房屋防拆监控/自动保房、一键 A 游精简插件与按次金币走势统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 房屋过期监控与个人房自动顺路保房（双模块解耦）：自动识别名下个人房/部队房/共享房，进室内自动重置 45 天本地倒计时，并同步捕获系统公告与 Ctrl+U 任务情报中的官方 30 天拆房预警，双端展示与防拆提醒；内置独立可选的「个人房自动顺路保房」模块（冷启动收完艇按需自动 /li home 进门保房再退游，随时可单独关闭）。\n3. 按收艇次数统计、坐标走势曲线与对比表：自动将每次收艇聚类统计，双端统一全景展示矢量坐标曲线图与「每次收艇变化对比表」（对比较上次与较近 5 次均值涨跌），沉船首饰按 NPC 价、可交易材料自动对接 Universalis 查板子价，并自动标记「他人/外部已收」。\n4. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置青磷水「是/否」确认框自动点「是」。\n5. 配套桌面端冷启动与一键 A 游精简模式：SubGuardManager.exe 待机仅 ~2MB 内存 / 0% CPU，内置独立「🌙 A 游精简」可视化插件开关页、独立「🏠 房屋保房」状态页与自动静默更新。",
+    "AssemblyVersion": "1.6.6.0",
+    "Description": "FF14 国服部队潜水艇全自动托管与房屋防拆管家，可配合桌面端 SubGuardManager.exe 实现全天候无人值守运行。\n\n• 潜水艇托管：归航常驻提醒（副本自动暂隐），一键或超时联动 Lifestream + AutoRetainer 收艇、修艇与自动确认买油。\n• 收益走势统计：自动记录产物折算金币（NPC 卖店 + Universalis 板子价），按次绘制走势曲线并标记他人/外部已收。\n• 房屋防拆保房：监控个人房/部队房 45 天倒计时与官方 30 天预警，支持一键进屋校准与冷启动顺路保房。\n• 桌面端联动：离线低占用弹窗提醒、超时自动冷启动收艇，并支持「一键 A 游精简模式」。\n\n命令：/sg 打开面板  |  /sg collect 收艇  |  /sg calibrate 校准房屋  |  /sg stop 急停",
     "ApplicableVersion": "any",
     "Tags": [
       "submarine",
@@ -51,17 +51,17 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
-    "Punchline": "归航常驻提醒 + 一键自动收艇 + 房屋防拆监控/保房 + 按次收益曲线 + 桌面端冷启动与一键A游精简",
+    "Punchline": "潜水艇全自动托管 + 收益走势统计 + 房屋防拆保房 + 桌面端冷启动",
     "AcceptsFeedback": true,
-    "Changelog": "v1.6.5.0\n- 全面巡检并修复以下细节与历史残留问题：\n  1. 彻底移除不再依赖的 DailyRoutines 历史残留胶囊与旧提示文案，核心依赖与配置体系统一为 Lifestream / vnavmesh / AutoRetainer。\n  2. 替换游戏内插件端易在 FF14 默认字体中显示为问号框的 Dingbats 符号（✓/✕/✗），改用清晰中文状态文本，确保界面与聊天框零乱码。\n  3. 修复 ConfigHealthChecker 读取外部插件配置未使用 FileShare.ReadWrite 导致的偶发读锁冲突。\n  4. 同步补全 /sg 命令帮助与桌面端使用说明页（新增 /sg calibrate、/sg house、房屋保房与 A 游精简说明）。\n\nv1.6.4.0\n- 游戏内 /sg 插件面板全面重构升级为「左侧导航栏 + 右侧圆角卡片」现代布局（状态与设置彻底分离）。",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.5.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.5.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.5.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.6.5.0",
+    "Changelog": "v1.6.6.0\n- 精简插件安装器简介文案，一目了然。\n- 双端全面性能优化：\n  1. 收益页 ComputeStats 接入版本号 O(1) 缓存，彻底消除打开收益页时每帧排序与分组的 GC 分配。\n  2. 后台常驻渲染零分配优化：归航列表、房屋预警、当日日期串与依赖插件加载状态均改为短周期缓存 + 变更即失效，平时游戏待机开销近乎为零。\n  3. 配置体检改为后台线程异步执行，AutoRetainer 配置同步新增文件时间戳快判，彻底消除游戏主线程同步读盘微卡顿。\n  4. 桌面端取消亮窗时每秒进程枚举，房屋列表按需刷新并全面复用静态冻结画刷。\n\nv1.6.5.0\n- 移除 DailyRoutines 历史残留、修复游戏字体易乱码符号（✓/✕/✗）并补齐配置体检共享读锁。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.6.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.6.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.6.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.6.6.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.6.5.0\n- 移除 DailyRoutines 历史残留、修复游戏字体易乱码符号（✓/✕/✗）、补齐配置体检共享读锁保护并同步双端命令说明。",
+    "TestingChangelog": "v1.6.6.0\n- 精简插件安装器简介；双端热路径全面性能优化（零帧分配缓存、后台异步体检、文件戳快判与画刷复用）。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1798171500
+    "LastUpdate": 1798172200
   }
 ]
