@@ -35,7 +35,7 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.6.2.0",
+    "AssemblyVersion": "1.6.3.0",
     "Description": "专为 FF14 国服（XIVLauncherCN）打造的部队潜水艇全自动托管与房屋保房管家插件，输入 /sg（或 /subguard）打开界面，配合桌面端 SubGuardManager.exe 实现全天候无人值守收艇、双端房屋防拆监控/自动保房、一键 A 游精简插件与按次金币走势统计。\n\n【核心功能】\n1. 游玩常驻归航提醒：有艇归航立即弹出不点不消失的提醒窗（战斗 / 副本 / 过场动画自动暂隐不遮挡），支持「一键回去收艇」「延后30分钟提醒」「取消本次自动收艇」及超时自动回工房收艇。\n2. 房屋过期监控与个人房自动顺路保房（双模块解耦）：自动识别名下个人房/部队房/共享房，进室内自动重置 45 天本地倒计时，并同步捕获系统公告与 Ctrl+U 任务情报中的官方 30 天拆房预警，双端展示与防拆提醒；内置独立可选的「个人房自动顺路保房」模块（冷启动收完艇按需自动 /li home 进门保房再退游，随时可单独关闭）。\n3. 按收艇次数统计、坐标走势曲线与对比表：自动将每次收艇聚类统计，双端统一全景展示矢量坐标曲线图与「每次收艇变化对比表」（对比较上次与较近 5 次均值涨跌），沉船首饰按 NPC 价、可交易材料自动对接 Universalis 查板子价，并自动标记「他人/外部已收」。\n4. 一键自动收艇与国服买油防卡：联动 Lifestream + vnavmesh + AutoRetainer 自动传回部队工房收艇、修理、重派并自动交还控制权；内置青磷水「是/否」确认框自动点「是」。\n5. 配套桌面端冷启动与一键 A 游精简模式：SubGuardManager.exe 待机仅 ~2MB 内存 / 0% CPU，内置独立「🌙 A 游精简」可视化插件开关页、独立「🏠 房屋保房」状态页与自动静默更新。",
     "ApplicableVersion": "any",
     "Tags": [
@@ -53,15 +53,15 @@
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
     "Punchline": "归航常驻提醒 + 一键自动收艇 + 房屋防拆监控/保房 + 按次收益曲线 + 桌面端冷启动与一键A游精简",
     "AcceptsFeedback": true,
-    "Changelog": "v1.6.2.0\n- 新增「一键进屋校准全部房屋（/sg calibrate）」：\n  1. 自动识别当前角色名下所有有 45 天拆房期限的房屋（个人房 + 部队房；自动排除永久不过期的公寓与个人房间），依次自动传送进门完成真实室内打卡，一次性拉满并精确校准所有房屋的 45 天到期倒计时。\n  2. 若角色当前已在其中一栋室内，优先原地校准并只传送前往其余房屋，中途随时可点急停。\n\nv1.6.1.0\n- 将房屋防拆提前预警与个人房自动顺路保房默认阈值调整为「满 25 天未进屋（剩余 ≤ 20 天）」，早于官方 30 天短信提醒，实现双重保障。\n\nv1.6.0.0\n- 新增「🏠 房屋保房」双端监控提醒（模块 A）与个人房自动顺路保房（模块 B，可独立开关）。",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.2.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.2.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.2.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.6.2.0",
+    "Changelog": "v1.6.3.0\n- 双端房屋监控与展示不再记录和显示「共享房屋」（室友无法重置拆房倒计时），界面仅保留真正属于自己的个人房屋与部队房屋，同时自动清理历史共享房屋残留记录。\n\nv1.6.2.0\n- 新增「一键进屋校准全部房屋（/sg calibrate）」：自动依次进入名下个人房与部队房室内完成 45 天真实打卡校准。\n\nv1.6.1.0\n- 将房屋防拆提前预警与个人房自动顺路保房默认阈值调整为「满 25 天未进屋（剩余 ≤ 20 天）」，早于官方 30 天短信提醒，实现双重保障。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.3.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.3.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.3.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.6.3.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.6.2.0\n- 新增「一键进屋校准全部房屋（/sg calibrate）」：自动依次进入名下个人房与部队房室内完成 45 天真实打卡校准。",
+    "TestingChangelog": "v1.6.3.0\n- 隐藏并停止记录共享房屋，双端「房屋保房」仅展示可保房校准的个人房屋与部队房屋。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1798169700
+    "LastUpdate": 1798170200
   }
 ]
