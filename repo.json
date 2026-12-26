@@ -35,7 +35,7 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.6.6.0",
+    "AssemblyVersion": "1.6.7.0",
     "Description": "FF14 国服部队潜水艇全自动托管与房屋防拆管家，可配合桌面端 SubGuardManager.exe 实现全天候无人值守运行。\n\n• 潜水艇托管：归航常驻提醒（副本自动暂隐），一键或超时联动 Lifestream + AutoRetainer 收艇、修艇与自动确认买油。\n• 收益走势统计：自动记录产物折算金币（NPC 卖店 + Universalis 板子价），按次绘制走势曲线并标记他人/外部已收。\n• 房屋防拆保房：监控个人房/部队房 45 天倒计时与官方 30 天预警，支持一键进屋校准与冷启动顺路保房。\n• 桌面端联动：离线低占用弹窗提醒、超时自动冷启动收艇，并支持「一键 A 游精简模式」。\n\n命令：/sg 打开面板  |  /sg collect 收艇  |  /sg calibrate 校准房屋  |  /sg stop 急停",
     "ApplicableVersion": "any",
     "Tags": [
@@ -53,15 +53,15 @@
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
     "Punchline": "潜水艇全自动托管 + 收益走势统计 + 房屋防拆保房 + 桌面端冷启动",
     "AcceptsFeedback": true,
-    "Changelog": "v1.6.6.0\n- 精简插件安装器简介文案，一目了然。\n- 双端全面性能优化：\n  1. 收益页 ComputeStats 接入版本号 O(1) 缓存，彻底消除打开收益页时每帧排序与分组的 GC 分配。\n  2. 后台常驻渲染零分配优化：归航列表、房屋预警、当日日期串与依赖插件加载状态均改为短周期缓存 + 变更即失效，平时游戏待机开销近乎为零。\n  3. 配置体检改为后台线程异步执行，AutoRetainer 配置同步新增文件时间戳快判，彻底消除游戏主线程同步读盘微卡顿。\n  4. 桌面端取消亮窗时每秒进程枚举，房屋列表按需刷新并全面复用静态冻结画刷。\n\nv1.6.5.0\n- 移除 DailyRoutines 历史残留、修复游戏字体易乱码符号（✓/✕/✗）并补齐配置体检共享读锁。",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.6.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.6.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.6.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.6.6.0",
+    "Changelog": "v1.6.7.0\n- 修复跨服旅行时房屋保房数据被重置为「待校准」及出现「住宅区#65535 64区128号」的问题：\n  1. 严格拦截 FF14 跨服/未同步时返回的 0xFFFFFFFFFFFFFFFF 哨兵房号与越界区/房号。\n  2. 跨服期间自动跳过母服房产扫描与室内/工坊打卡，防止外服他人房屋误打卡或覆盖本服地址。\n  3. 仅对合法旧地址执行搬家清零，历史脏地址回到母服后自动静默修复为真实房号且保留已有计时。\n- 修复桌面端房产保房卡片底部说明文字与右侧状态标签重叠的问题，并统一加固全界面同类型开关/说明行的两列布局。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.7.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.7.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.7.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.6.7.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.6.6.0\n- 精简插件安装器简介；双端热路径全面性能优化（零帧分配缓存、后台异步体检、文件戳快判与画刷复用）。",
+    "TestingChangelog": "v1.6.7.0\n- 修复跨服导致房屋数据被重置为待校准及 65535 脏地址问题；修复桌面端房产卡片与设置行文字重叠问题。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1798172200
+    "LastUpdate": 1798300250
   }
 ]
