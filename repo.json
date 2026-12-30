@@ -35,7 +35,7 @@
     "Author": "TokeyZz",
     "Name": "SubGuard (潜水艇自动管家)",
     "InternalName": "SubGuard",
-    "AssemblyVersion": "1.6.8.0",
+    "AssemblyVersion": "1.6.9.0",
     "Description": "FF14 国服部队潜水艇全自动托管与房屋防拆管家，可配合桌面端 SubGuardManager.exe 实现全天候无人值守运行。\n\n• 潜水艇托管：全员归航后常驻提醒（副本自动暂隐），一键或超时联动 Lifestream + AutoRetainer 收艇、修艇与自动确认买油。\n• 收益走势统计：自动记录产物折算金币（NPC 卖店 + Universalis 板子价），按次绘制走势曲线并标记他人/外部已收。\n• 房屋防拆保房：监控个人房/部队房 45 天倒计时与官方 30 天预警，支持一键进屋校准与冷启动顺路保房。\n• 桌面端联动：离线低占用弹窗提醒、超时自动冷启动收艇，并支持「一键 A 游精简模式」。\n\n命令：/sg 打开面板  |  /sg collect 收艇  |  /sg calibrate 校准房屋  |  /sg stop 急停",
     "ApplicableVersion": "any",
     "Tags": [
@@ -53,15 +53,15 @@
     "IconUrl": "https://raw.githubusercontent.com/TokeyZz/SubGuard/main/assets/icon.png",
     "Punchline": "潜水艇全自动托管 + 收益走势统计 + 房屋防拆保房 + 桌面端冷启动",
     "AcceptsFeedback": true,
-    "Changelog": "v1.6.8.0\n- 调整双端归航提醒与自动收艇触发逻辑：只有同一角色当前所有已出航潜水艇全部返航后才弹窗提示并启动自动收艇倒计时，避免各艇时间差（如 2 艘先回 2 艘 5 分钟后回，或 1 艘先回 2 艘 1 小时后回）导致反复或过早触发。\n- 游戏内 /sg 舰队概览与桌面端主窗口在「部分归航等待中」状态会明确显示已归航数量与最晚返航预计时间，并保留随时手动点击收艇入口。\n- 收艇执行中的单艘检测逻辑保持独立，不受全员门控影响。\n\nv1.6.7.0\n- 修复跨服旅行时房屋保房数据被重置为「待校准」及出现「住宅区#65535 64区128号」的问题；修复桌面端房产卡片与设置行文字重叠。",
-    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.8.0/SubGuard.zip",
-    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.8.0/SubGuard.zip",
-    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.8.0/SubGuard.zip",
-    "TestingAssemblyVersion": "1.6.8.0",
+    "Changelog": "v1.6.9.0\n- 新增防 AutoRetainer 热更新打断冷启动收艇的三道守护机制：\n  1. 重载窗口免算空闲：冷启动期间检测到 AutoRetainer 正在被卫月热更新卸载/重装时，暂停空闲退出计时。\n  2. MultiMode 断线自愈：AutoRetainer 重载后默认关闭 MultiMode，SubGuard 自动检测并重新拉起 /ays m e（最多 5 次）且重置空闲计时。\n  3. 未进工坊兜底补送：若热更新打断了进屋流程，角色在线但 15 秒未进工坊时主动补发一次 /li ws 送回部队工坊。\n\nv1.6.8.0\n- 调整双端归航提醒与自动收艇触发逻辑：只有同一角色当前所有已出航潜水艇全部返航后才弹窗提示并启动自动收艇倒计时。",
+    "DownloadLinkInstall": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.9.0/SubGuard.zip",
+    "DownloadLinkUpdate": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.9.0/SubGuard.zip",
+    "DownloadLinkTesting": "https://github.com/TokeyZz/SubGuard/releases/download/v1.6.9.0/SubGuard.zip",
+    "TestingAssemblyVersion": "1.6.9.0",
     "TestingDalamudApiLevel": 15,
-    "TestingChangelog": "v1.6.8.0\n- 双端改为当前所有已出航潜水艇全部返航后才弹窗提示与倒计时，部分归航时在主面板清晰展示最晚返航倒计时。",
+    "TestingChangelog": "v1.6.9.0\n- 修复冷启动期间撞上卫月自动热更新 AutoRetainer 导致 MultiMode 关闭漏收的问题，新增重载等待、MultiMode 自动自愈与 /li ws 兜底补送。",
     "RepoUrl": "https://github.com/TokeyZz/SubGuard",
     "DownloadCount": 0,
-    "LastUpdate": 1798385400
+    "LastUpdate": 1798634900
   }
 ]
